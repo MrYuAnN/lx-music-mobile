@@ -1955,6 +1955,14 @@ object EntitlementManager {
             // 用于领取试用（11-25 批量领码 + 11-26 test29 设备）。预留文案契约面
             // （claim 链路 claimTrialImpl 内静默退避、当前不走 mapError——同上四码）
             "trial_test_build" -> "测试版不可领取试用，请下载正式版后重试"
+            // trial_fake_version / trial_proof_required（2026-11-29 薅取实证两闸：
+            // 假版本上界 trial_ver_ceiling + full 形状 proof 无效拒发——真客户端
+            // 不可达（假版本=魔改、proof 无效=签名伪造/Keystore 异常），预留文案
+            // 契约面；claim 链路 claimTrialImpl 内静默退避、当前不走 mapError——
+            // 同 trial_test_build 五码惯例）
+            "trial_fake_version" -> "试用资格校验未通过，请升级到最新版本后重试"
+            "trial_proof_required" -> "试用资格校验未通过，请升级到最新版本后重试"
+            "trial_blocked" -> "当前设备无法申请试用，请联系客服"
             // trial_device_mismatch 映射已删（2026-11-25 批 3 三端死面撤除：平台零产生点）
             "invalid_code" -> "充值码无效或已使用"
             "key_not_found" -> "请先用激活码（JP- 开头）开通后，再用充值码续费"

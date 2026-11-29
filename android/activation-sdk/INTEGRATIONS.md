@@ -97,3 +97,7 @@ A-4/A-7/F5 文案）已于 2026-10-31 修复验证绿（tsc+eslint+compileStageK
   （contracts/trial-claim.json notes 同批更新）。同批 SDK 四键恒在（device_name/drm_id/
   ssaid_anchor/drm_level，§6.1）+ drmProbe 单会话双读（锚哈希+安全级别）+ restoreUrl 扩参。
 - 三仓镜像随本批回灌零 diff（sdkdrift 全绿；预存 4 处漂移一并归零）。
+- 2026-11-29 三仓镜像回灌（TestSDKDriftThreeRepos 转绿）：EntitlementManager.kt 补
+  trial_fake_version / trial_proof_required / trial_blocked 三条 mapError 文案映射
+  （11-29 薅取实证两闸 trial_ver_ceiling+proof 无效拒发的 SDK 契约面；拾音侧漏回灌
+  =陈旧非有意演进，拷自净屏活源 52c54708）。
