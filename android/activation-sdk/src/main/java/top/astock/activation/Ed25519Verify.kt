@@ -13,13 +13,17 @@ import java.security.MessageDigest
 
 object Ed25519Verify {
 
-    private val P: BigInteger = BigInteger.TWO.pow(255).subtract(BigInteger.valueOf(19))
-    private val L: BigInteger = BigInteger.TWO.pow(252)
+    // 不可用 BigInteger.TWO：Java 9 引入的静态字段，Android 12 及以下的
+    // java.math.BigInteger 没有该字段——类初始化即 NoSuchFieldError，继而
+    // 整个类 NoClassDefFoundError（激活响应解析/规则包验签全崩；2026-12-03
+    // 客户机 Android 12 实证）。valueOf(2) 全版本可用（-16..16 有缓存）。
+    private val P: BigInteger = BigInteger.valueOf(2).pow(255).subtract(BigInteger.valueOf(19))
+    private val L: BigInteger = BigInteger.valueOf(2).pow(252)
         .add(BigInteger("27742317777372353535851937790883648493"))
     private val D: BigInteger =
         BigInteger("-121665").multiply(BigInteger("121666").modInverse(P)).mod(P)
     private val SQRT_M1: BigInteger =
-        BigInteger.TWO.modPow(P.subtract(BigInteger.ONE).divide(BigInteger.valueOf(4)), P)
+        BigInteger.valueOf(2).modPow(P.subtract(BigInteger.ONE).divide(BigInteger.valueOf(4)), P)
 
     /** 扩展齐次坐标 (X:Y:Z:T)，x = X/Z，y = Y/Z，T = XY/Z */
     private class Pt(val x: BigInteger, val y: BigInteger, val z: BigInteger, val t: BigInteger)
@@ -95,8 +99,8 @@ object Ed25519Verify {
     private fun add(p: Pt, q: Pt): Pt {
         val a = p.y.subtract(p.x).multiply(q.y.subtract(q.x)).mod(P)
         val b = p.y.add(p.x).multiply(q.y.add(q.x)).mod(P)
-        val c = p.t.multiply(BigInteger.TWO).multiply(D).multiply(q.t).mod(P)
-        val d = p.z.multiply(BigInteger.TWO).multiply(q.z).mod(P)
+        val c = p.t.multiply(BigInteger.valueOf(2)).multiply(D).multiply(q.t).mod(P)
+        val d = p.z.multiply(BigInteger.valueOf(2)).multiply(q.z).mod(P)
         val e = b.subtract(a)
         val f = d.subtract(c)
         val g = d.add(c)
